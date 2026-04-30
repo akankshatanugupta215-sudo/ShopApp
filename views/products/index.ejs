@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Products | ShopApp</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <div class="page-header">
+      <h2>All Products</h2>
+      <a href="/products/new" class="btn btn-primary">+ Add Product</a>
+    </div>
+    <% if (products.length === 0) { %>
+      <p class="empty-msg">No products yet. Add one!</p>
+    <% } else { %>
+      <div class="product-grid">
+        <% for (let p of products) { %>
+          <div class="product-card">
+            <h3><%= p.productName %></h3>
+            <p class="price">Rs. <%= p.price %></p>
+            <p class="desc"><%= p.description || 'No description' %></p>
+            <a href="/products/<%= p._id %>" class="btn btn-outline">View</a>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

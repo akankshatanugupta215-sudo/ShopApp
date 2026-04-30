@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= product.productName %> | ShopApp</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <div class="detail-card">
+      <h2><%= product.productName %></h2>
+      <table class="detail-table">
+        <tr>
+          <th>Price</th>
+          <td>Rs. <%= product.price %></td>
+        </tr>
+        <tr>
+          <th>Description</th>
+          <td><%= product.description || '—' %></td>
+        </tr>
+        <tr>
+          <th>Created At</th>
+          <td><%= product.createdAt.toDateString() %></td>
+        </tr>
+      </table>
+      <div class="action-row">
+        <a href="/products/<%= product._id %>/edit" class="btn btn-primary">Edit</a>
+        <a href="/products" class="btn btn-outline">Back</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

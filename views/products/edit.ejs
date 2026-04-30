@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Product | ShopApp</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <div class="form-card">
+      <h2>Edit Product</h2>
+      <form action="/products/<%= product._id %>/edit" method="POST">
+        <div class="form-group">
+          <label>Product Name</label>
+          <!-- productName is read-only per assignment rules -->
+          <input type="text" value="<%= product.productName %>" disabled />
+        </div>
+        <div class="form-group">
+          <label for="price">Price (Rs.)</label>
+          <input type="number" id="price" name="price" value="<%= product.price %>" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4"><%= product.description %></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Save Changes</button>
+      </form>
+      <p class="form-footer"><a href="/products/<%= product._id %>">Cancel</a></p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | ShopApp</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <div class="form-card">
+      <h2>Login</h2>
+      <% if (typeof messages !== 'undefined' && messages.error && messages.error.length) { %>
+        <p class="error-msg"><%= messages.error[0] %></p>
+      <% } %>
+      <form action="/login" method="POST">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+      </form>
+      <p class="form-footer">New here? <a href="/register">Register</a></p>
+    </div>
+  </main>
+</body>
+</html>

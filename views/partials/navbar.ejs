@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <a href="/" class="nav-brand">ShopApp</a>
+  <div class="nav-links">
+    <a href="/products">Products</a>
+    <% if (currentUser) { %>
+      <span class="nav-username">Hello, <%= currentUser.username %></span>
+      <form action="/logout" method="POST" style="display:inline;">
+        <button type="submit" class="btn btn-outline">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/register" class="btn btn-outline">Register</a>
+      <a href="/login" class="btn btn-primary">Login</a>
+    <% } %>
+  </div>
+</nav>
